@@ -74,12 +74,16 @@ fn main() {
             }
         }
     }
+    #[cfg(windows)]
+    let _chords_guard = openmouse_chords::spawn();
+
     let app = application().with_assets(assets::AllAssets);
     app.on_reopen(move |_| {
         let _ = wake.unbounded_send(());
     });
     app.run(move |cx| {
         init(cx);
+        openmouse_gpui::chords_overlay::init(cx);
         openmouse_gpui::theme::load_custom_fonts(cx);
 
         let launched_by_os = openmouse_gpui::autostart::launched_by_os();

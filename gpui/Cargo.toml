@@ -55,6 +55,7 @@ gpui-pre-apple = { path = "vendor/gpui-pre-apple" }
 winreg = "0.52"
 tray-icon = { version = "0.25.1", default-features = false }
 raw-window-handle = "0.6"
+openmouse-chords = { version = "0.0.1", path = "../crates/openmouse-chords" }
 # Which mouse is in use, for the OBS overlay, plus USB/PCIe topology mapping.
 windows-sys = { version = "0.61", features = [
     "Win32_Devices_DeviceAndDriverInstallation",
@@ -122,6 +123,9 @@ strip = "none"
 debug = false
 
 [profile.release.package.openmouse-hid]
+debug = "line-tables-only"
+
+[profile.release.package.openmouse-chords]
 debug = "line-tables-only"
 
 [profile.release.package.openmouse-goxlr]

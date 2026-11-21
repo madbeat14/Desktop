@@ -5209,6 +5209,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "openmouse-chords"
+version = "0.0.1"
+dependencies = [
+ "serde",
+ "serde_json",
+ "windows 0.58.0",
+]
+
+[[package]]
 name = "openmouse-goxlr"
 version = "0.0.1"
 dependencies = [
@@ -5245,7 +5254,7 @@ dependencies = [
 
 [[package]]
 name = "openmouse-gpui"
-version = "1.9.1"
+version = "1.10.1"
 dependencies = [
  "anyhow",
  "ashpd",
@@ -5259,6 +5268,7 @@ dependencies = [
  "ksni",
  "libc",
  "objc",
+ "openmouse-chords",
  "openmouse-goxlr",
  "openmouse-hid",
  "openmouse-presence",

@@ -19,7 +19,7 @@ pub fn backdrop(blur: f32, opacity_percent: f32) -> gpui_kit::WindowBackgroundAp
 #[cfg(windows)]
 mod win;
 #[cfg(windows)]
-pub use win::configure_overlay_hwnd;
+pub use win::{configure_overlay_hwnd, set_click_through, set_overlay_style, style_osd_hwnd};
 
 #[cfg(target_os = "macos")]
 use cocoa::base::{id, nil};

@@ -73,6 +73,53 @@ const MDT_EFFECTIVE_DPI: i32 = 0;
 const LWA_ALPHA: u32 = 0x2;
 const DWMWA_NCRENDERING_POLICY: u32 = 2;
 const DWMNCRP_DISABLED: u32 = 1;
+const DWMWA_WINDOW_CORNER_PREFERENCE: u32 = 33;
+const DWMWA_BORDER_COLOR: u32 = 34;
+const DWMWCP_ROUND: u32 = 2;
+const DWMWA_COLOR_NONE: u32 = 0xFFFF_FFFE;
+
+/// Applies the action-pop-up chrome: rounded DWM corners and no DWM border.
+/// Both attributes are best-effort; older Windows builds simply ignore them.
+pub fn style_osd_hwnd(hwnd: isize) {
+    unsafe {
+        let corners = DWMWCP_ROUND;
+        let _ = DwmSetWindowAttribute(
+            hwnd,
+            DWMWA_WINDOW_CORNER_PREFERENCE,
+            &corners,
+            std::mem::size_of::<u32>() as u32,
+        );
+        let border = DWMWA_COLOR_NONE;
+        let _ = DwmSetWindowAttribute(
+            hwnd,
+            DWMWA_BORDER_COLOR,
+            &border,
+            std::mem::size_of::<u32>() as u32,
+        );
+    }
+}
+
+/// Styles an (already open) overlay window: layered, non-activating, tool
+/// window, topmost, optional click-through, and the given uniform opacity.
+pub fn set_overlay_style(hwnd: isize, click_through: bool, alpha: u8) {
+    unsafe {
+        let style = GetWindowLongPtrW(hwnd, GWL_EXSTYLE);
+        let base = style | WS_EX_LAYERED | WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW | WS_EX_TOPMOST;
+        let style = if click_through {
+            base | WS_EX_TRANSPARENT
+        } else {
+            base & !WS_EX_TRANSPARENT
+        };
+        SetWindowLongPtrW(hwnd, GWL_EXSTYLE, style);
+        // A layered window shows nothing until its opacity is set.
+        SetLayeredWindowAttributes(hwnd, 0, alpha, LWA_ALPHA);
+    }
+}
+
+/// Backwards-compatible full-opacity variant.
+pub fn set_click_through(hwnd: isize, on: bool) {
+    set_overlay_style(hwnd, on, 255);
+}
 
 /// Makes the (already open) overlay window click-through and non-activating,
 /// keeps it topmost, and moves it into `corner` of the work area of the monitor

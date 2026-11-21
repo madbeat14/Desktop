@@ -766,6 +766,10 @@ impl AppView {
             .gap_5()
             .child(settings_group("Device behavior", behavior_card, cx))
             .child(settings_group("Battery Autopilot", autopilot_card, cx))
+            .children(
+                crate::chords_ui::render_chords_settings(self, cx)
+                    .map(|chords| settings_group("Mouse Chording & Macros", settings_card(cx).child(chords), cx)),
+            )
     }
 
     fn render_notifications_card(&self, cx: &mut Context<Self>) -> Div {
@@ -1028,6 +1032,8 @@ impl AppView {
             (2, IconName::Volume2, "Sound when a change is saved", "Play a quiet chime once your mouse accepts a change.", "audio chime"),
             (2, IconName::RotateCcw, "Left-click rescue shortcut", "Global shortcut to give a remapped left button its click back.", "hotkey unbind recover"),
             (2, IconName::BatteryCharging, "Battery Autopilot", "Automatically step down polling rate on desktop or low battery.", "autopilot power saver throttle polling hz auto configure"),
+            #[cfg(windows)]
+            (2, IconName::Mouse, "Mouse Chording & Macros", "Hold Middle Click and click other buttons to trigger custom shortcuts.", "chording middle click wheel macros ring overlay"),
             (3, IconName::BatteryMedium, "Show battery in system tray", "Display the active wireless mouse's battery in the tray.", "taskbar icon"),
             (3, IconName::Pin, "Keep the icon on the taskbar", "Show the tray icon next to the clock.", "pin taskbar windows"),
             (3, IconName::Clock, "Show time left in the battery tooltip", "Add hours of use left or time until full to the tooltip.", "estimate eta"),

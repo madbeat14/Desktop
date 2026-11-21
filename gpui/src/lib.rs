@@ -37,3 +37,5 @@ mod write_safety;
 pub mod rescue_hotkey;
 #[cfg(windows)]
 mod wallpaper_win;
+pub mod chords_overlay;
+pub mod chords_ui;
